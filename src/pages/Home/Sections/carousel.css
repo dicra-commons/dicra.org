@@ -1,0 +1,48 @@
+/* Scoped styles for the React (swiper) carousels that replaced owl-carousel.
+   The template's style.css applies GLOBAL `.swiper { position:absolute; height:100% }`
+   rules for the hero background slider, so we neutralise those inside our
+   carousels without touching the hero. */
+.dicra-carousel .swiper {
+  position: static;
+  width: 100%;
+  height: auto;
+  left: auto;
+  top: auto;
+  background: transparent;
+  overflow: hidden;
+}
+
+.dicra-carousel .swiper-slide {
+  position: relative;
+  height: auto;
+  background: transparent;
+}
+
+/* Reserve a fixed height for carousel card images so the swiper measures the
+   slide correctly even before remote images load (prevents 0-height collapse). */
+.dicra-carousel .swiper-slide .hover-scale-1-2 {
+  height: 350px;
+  object-fit: cover;
+}
+
+/* Dots for the single-item testimonial carousel (mimics owl-single-dots) */
+.dicra-carousel .swiper-pagination {
+  position: static;
+  margin-top: 28px;
+  text-align: left;
+  line-height: 1;
+}
+
+.dicra-carousel .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  margin: 0 6px 0 0;
+  background: #222;
+  opacity: 0.2;
+  transition: opacity 0.2s ease;
+}
+
+.dicra-carousel .swiper-pagination-bullet-active {
+  opacity: 1;
+  background: #222;
+}

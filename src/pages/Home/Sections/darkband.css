@@ -1,0 +1,32 @@
+/* Shared warm terracotta-tinted dark background for all dark surfaces.
+   `section.dark-band` / `footer.dark-band` (specificity 0,1,1 + !important)
+   override the template's `.bg-dark { ... !important }` and `footer { ... }`. */
+section.dark-band,
+footer.dark-band {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a130e 0%, #241710 48%, #3a1d0e 100%) !important;
+}
+.dark-band::before {
+  content: '';
+  position: absolute;
+  top: -180px;
+  right: -120px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(194, 65, 12, 0.28), rgba(194, 65, 12, 0) 68%);
+  pointer-events: none;
+  z-index: 0;
+}
+/* keep section content above the glow */
+.dark-band > .container,
+.dark-band > .container-fluid {
+  position: relative;
+  z-index: 1;
+}
+/* eyebrow: terracotta reads muddy on the dark band, so use the brighter amber
+   accent here (matches Recognition). Light sections keep `id-color` terracotta. */
+.dark-band .subtitle {
+  color: #f4a261 !important;
+}

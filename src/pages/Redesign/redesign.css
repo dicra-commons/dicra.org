@@ -1,0 +1,87 @@
+/* Scoped reset for the /v2 redesign so the legacy template CSS (bootstrap +
+   style.css, globally loaded in index.html) does not bleed into it.
+
+   IMPORTANT: these resets live in `@layer base` so they sit BELOW Tailwind's
+   `@layer utilities` in the cascade, utility classes (bg-slate-950, py-24, …)
+   always win. (Unlayered rules would beat utilities regardless of specificity.)
+
+   To remove the redesign entirely: delete the src/pages/Redesign folder + the
+   '/v2' route in PublicRoutes.tsx + '/v2' in prerender.mjs. */
+@layer base {
+  .dicra-v2 {
+    /* Palette borrowed from the /data-catalogue page (earthy editorial) */
+    --bg: #ffffff;
+    --paper: #fafafa;
+    --bg-deep: #f7f7f5;
+    --ink: #14181a;
+    --ink-soft: #3a3f43;
+    --muted: #707479;
+    --line: #e4e6e3;
+    --line-soft: #eef0ec;
+    --accent: #c2410c; /* terracotta */
+    --accent-deep: #7c2d12;
+    --accent-soft: #f4a261;
+    --leaf: #3f5f3f; /* forest green */
+    --leaf-soft: #6b8a5a;
+    --gold: #b8893a;
+    --cream: #e8e3d8;
+
+    font-family: 'Geist Variable', system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :where(.dicra-v2) section {
+    padding: 0;
+    background: transparent;
+  }
+  :where(.dicra-v2) h1,
+  :where(.dicra-v2) h2,
+  :where(.dicra-v2) h3,
+  :where(.dicra-v2) h4,
+  :where(.dicra-v2) h5,
+  :where(.dicra-v2) h6,
+  :where(.dicra-v2) p,
+  :where(.dicra-v2) figure {
+    margin: 0;
+  }
+  :where(.dicra-v2) ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  :where(.dicra-v2) a {
+    color: inherit;
+    text-decoration: none;
+  }
+  :where(.dicra-v2) img,
+  :where(.dicra-v2) svg {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/* Marquee for the partner strip (unique classes, no utility conflict) */
+@keyframes dicra-v2-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.dicra-v2-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: dicra-v2-marquee 32s linear infinite;
+}
+.dicra-v2-marquee:hover .dicra-v2-marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dicra-v2-marquee-track {
+    animation: none;
+  }
+}

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+        <link rel="icon" type="image/svg+xml" href="/dicra-small.svg" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0f1d" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>DiCRA - Data in Climate Resilient Agriculture</title>
+    <meta name="description" content="DiCRA is a digital public good providing open-access geospatial datasets and analytics that strengthen climate-resilient agriculture across India." />
+    <link rel="canonical" href="https://dicra.org/" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="DiCRA - Data in Climate Resilient Agriculture" />
+    <meta property="og:description" content="DiCRA is a digital public good providing open-access geospatial datasets and analytics that strengthen climate-resilient agriculture across India." />
+    <meta property="og:url" content="https://dicra.org/" />
+    <meta property="og:site_name" content="DiCRA" />
+    <meta property="og:image" content="https://dicra.org/images/dicra/dicra-ss/geospatial.webp" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DiCRA - Data in Climate Resilient Agriculture" />
+    <meta name="twitter:description" content="DiCRA is a digital public good providing open-access geospatial datasets and analytics that strengthen climate-resilient agriculture across India." />
+    <meta name="twitter:image" content="https://dicra.org/images/dicra/dicra-ss/geospatial.webp" />
+    <!--app-head-->
+
+
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Google Fonts (Inter Tight + Manrope) served as subsetted woff2.
+         Loaded as a plain stylesheet rather than the media="print" + onload
+         trick: an inline event handler forces script-src 'unsafe-inline' in
+         the CSP. display=swap already keeps the font files off the critical
+         path, and the host is preconnected above. -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,200..800;1,200..800&family=Manrope:wght@200..800&display=swap"
+    />
+
+    <style>
+      /* Inlined Critical Preloader Styling to prevent FOUC */
+      #preloader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #0a0f1d;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+      }
+      #preloader.fade-out {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .preloader-content {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+      }
+      .preloader-logo {
+        width: 120px;
+        height: auto;
+        animation: logo-pulse 2s ease-in-out infinite;
+      }
+      .preloader-spinner {
+        width: 50px;
+        height: 50px;
+        border: 3px solid #334155;
+        border-top-color: #f8fafc;
+        border-radius: 50%;
+        animation: spinner-rotate 1s linear infinite;
+      }
+      @keyframes logo-pulse {
+        0%, 100% {
+          transform: scale(1);
+          filter: drop-shadow(0 0 0px #38bdf8);
+        }
+        50% {
+          transform: scale(1.05);
+          filter: drop-shadow(0 0 15px #38bdf8);
+        }
+      }
+      @keyframes spinner-rotate {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+
+    <!-- Critical CSS loaded synchronously -->
+    <link rel="stylesheet" href="/css/bootstrap.min.css" type="text/css" />
+    <link rel="stylesheet" href="/css/colors/scheme-1.css" id="colors" type="text/css" />
+    <link rel="stylesheet" href="/css/swiper.css" type="text/css" />
+    <link rel="stylesheet" href="/css/style.min.css" type="text/css" />
+    <link rel="stylesheet" href="/css/plugins.css" type="text/css" />
+
+    <!-- Icon-font CSS loaded synchronously to prevent FOUC -->
+    <link rel="stylesheet" href="/fonts/fontawesome4/css/font-awesome.css" type="text/css" />
+    <link rel="stylesheet" href="/fonts/icofont/icofont.min.css" type="text/css" />
+
+    <!-- Preload LCP and Critical Assets -->
+    <link rel="preload" href="/images/dicra/dicra-ss/geospatial.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="/images/dicra/video-cover-2.webp" as="image" fetchpriority="high" />
+
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-TWY2QW3PKW"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+
+      gtag('config', 'G-TWY2QW3PKW');
+    </script>
+
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "x5codwy8mv");
+</script>
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

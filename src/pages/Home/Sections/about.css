@@ -1,0 +1,190 @@
+/* About DiCRA, redesigned (image + content with highlights) */
+.about-redesign {
+  position: relative;
+  overflow: hidden;
+  /* the next section (Partners) is also bg-light; trim our bottom padding so
+     the two don't stack into a ~200px white void */
+  padding-bottom: 24px;
+}
+.about-redesign::before {
+  content: '';
+  position: absolute;
+  top: -160px;
+  right: -140px;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(194, 65, 12, 0.07), rgba(194, 65, 12, 0) 70%);
+  pointer-events: none;
+}
+
+.about-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 60px;
+  align-items: stretch;
+}
+
+/* visual: branded illustration panel (matches footer motif) */
+.about-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 540px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a130e 0%, #241710 48%, #3a1d0e 100%);
+  box-shadow: 0 32px 70px -34px rgba(46, 24, 12, 0.5);
+}
+/* terracotta glow, same as the dark-band sections */
+.about-visual::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -100px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(194, 65, 12, 0.32), rgba(194, 65, 12, 0) 68%);
+  pointer-events: none;
+}
+.about-art {
+  position: relative;
+  z-index: 1;
+  width: 74%;
+  max-width: 360px;
+  color: #f4a261;
+}
+.about-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* content */
+.about-content .subtitle.id-color {
+  margin-bottom: 14px;
+}
+.about-content h2 {
+  font-size: 2.375rem;
+  line-height: 1.18;
+  margin: 0 0 18px;
+  color: #1b1f22;
+}
+.about-lead {
+  font-size: 1.03125rem;
+  line-height: 1.7;
+  color: #4a5057;
+  margin: 0 0 30px;
+}
+.about-lead strong {
+  color: #1b1f22;
+  font-weight: 700;
+}
+
+/* highlight points */
+.about-points {
+  list-style: none;
+  margin: 0 0 32px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.about-point {
+  display: flex;
+  gap: 16px;
+}
+.about-point .pt-icon {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fbeee6;
+  color: #c2410c;
+}
+.about-point h4 {
+  margin: 0 0 3px;
+  font-size: 0.96875rem;
+  font-weight: 700;
+  color: #1b1f22;
+}
+.about-point p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #5a626a;
+}
+
+/* "An initiative of" */
+.about-initiative {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding-top: 28px;
+  border-top: 1px solid #ece7e0;
+}
+.about-initiative .ai-label {
+  font-size: 0.71875rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #c2410c;
+  white-space: nowrap;
+}
+.about-initiative .ai-logos {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.about-initiative .ai-logos img {
+  width: auto;
+  object-fit: contain;
+}
+.about-initiative .ai-nabard {
+  height: 46px;
+}
+.about-initiative .ai-undp {
+  height: 52px;
+}
+.about-initiative .ai-divider {
+  width: 1px;
+  height: 38px;
+  background: #e0e2df;
+}
+
+/* responsive */
+@media (max-width: 991px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .about-visual {
+    max-width: 620px;
+    min-height: 360px;
+  }
+  .about-content h2 {
+    font-size: 2rem;
+  }
+}
+@media (max-width: 575px) {
+  .about-visual {
+    min-height: 280px;
+  }
+  .about-art {
+    width: 66%;
+  }
+  .about-initiative {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .about-initiative .ai-logos {
+    gap: 22px;
+  }
+}

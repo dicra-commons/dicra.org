@@ -1,0 +1,79 @@
+/* footer social icons
+   The template styles `.social-icons i` as a 36x36 box, but our markup wraps an
+   <svg> in an inline <i> (width/height ignored on inline elements) and the
+   background only applies under `.dark-scheme`, so the icons render unstyled
+   and misaligned. We style the anchors directly instead. */
+.footer-socials {
+  display: flex;
+  gap: 10px;
+}
+.footer-socials a {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ece7df;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease,
+    transform 0.25s ease;
+}
+.footer-socials a:hover {
+  background: #c2410c;
+  border-color: #c2410c;
+  color: #fff;
+  transform: translateY(-2px);
+}
+.footer-socials a svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+/* "Soon" tag on a coming-soon footer link */
+.footer-soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: default;
+  opacity: 0.75;
+}
+.footer-soon em {
+  font-style: normal;
+  font-size: 0.59375rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f4a261;
+  background: rgba(244, 162, 97, 0.16);
+  border: 1px solid rgba(244, 162, 97, 0.4);
+  padding: 2px 6px;
+  border-radius: 999px;
+  line-height: 1;
+}
+
+/* decorative agriculture watermark (replaces the solar-house image) */
+.footer-deco {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 46%;
+  max-width: 560px;
+  color: #f4a261;
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 0;
+}
+.footer-deco svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+@media (max-width: 767px) {
+  .footer-deco {
+    display: none;
+  }
+}

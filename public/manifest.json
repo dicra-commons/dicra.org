@@ -1,0 +1,15 @@
+{
+  "short_name": "DiCRA",
+  "name": "Data in Climate Resilient Agriculture (DiCRA)",
+  "icons": [
+    {
+      "src": "/dicra-small.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#0a0f1d",
+  "theme_color": "#0a0f1d",
+  "display": "standalone"
+}

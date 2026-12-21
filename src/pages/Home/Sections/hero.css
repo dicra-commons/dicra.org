@@ -1,0 +1,188 @@
+/* The hero uses the template's full-bleed background slider, which relies on
+   `.swiper { position: absolute }` from style.css. Because we now bundle
+   `swiper/css` for the real carousels, its global `.swiper { position: relative }`
+   wins and collapses the hero background to 0 height. Re-assert the absolute
+   full-bleed layout with higher (#id) specificity so the hero is unaffected. */
+#home > .swiper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+#home > .swiper > .swiper-wrapper,
+#home > .swiper .swiper-slide {
+  height: 100%;
+}
+
+/* Thematic Portals card (redesigned) */
+.tp-card {
+  display: flex;
+  flex-direction: column;
+}
+.tp-card .tp-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+.tp-card .tp-head h4 {
+  margin: 0;
+  letter-spacing: 0.03em;
+}
+.tp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  flex: 1;
+}
+.tp-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 78px;
+  padding: 11px 12px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.28s ease, border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+/* terracotta wash that fades in on hover */
+.tp-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    150deg,
+    rgba(194, 65, 12, 0) 38%,
+    rgba(194, 65, 12, 0.42) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+.tp-tile:hover {
+  transform: translateY(-3px);
+  border-color: rgba(244, 162, 97, 0.7);
+  box-shadow: 0 14px 28px -16px rgba(124, 45, 18, 0.85);
+}
+.tp-tile:hover::before {
+  opacity: 1;
+}
+.tp-tile .tp-icon {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(244, 162, 97, 0.16);
+  color: #f4a261;
+  transition: background 0.28s ease, color 0.28s ease, transform 0.28s ease;
+}
+.tp-tile .tp-icon svg {
+  width: 21px;
+  height: 21px;
+}
+.tp-tile:hover .tp-icon {
+  background: var(--primary-color);
+  color: #fff;
+  transform: scale(1.05);
+}
+.tp-tile .tp-label {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+.tp-tile .tp-arrow {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  z-index: 1;
+  display: flex;
+  color: rgba(255, 255, 255, 0.35);
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition: opacity 0.28s ease, transform 0.28s ease, color 0.28s ease;
+}
+.tp-tile:hover .tp-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+  color: #fff;
+}
+/* "Soon" badge + disabled (coming-soon) tile */
+.tp-tile .tp-soon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f4a261;
+  background: rgba(244, 162, 97, 0.16);
+  border: 1px solid rgba(244, 162, 97, 0.4);
+  white-space: nowrap;
+}
+.tp-tile.tp-tile-soon {
+  cursor: default;
+}
+.tp-tile.tp-tile-soon:hover {
+  transform: none;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+.tp-tile.tp-tile-soon:hover::before {
+  opacity: 0;
+}
+.tp-tile.tp-tile-soon:hover .tp-icon {
+  background: rgba(244, 162, 97, 0.16);
+  color: #f4a261;
+  transform: none;
+}
+/* "View all use cases" CTA */
+.tp-card .tp-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 9px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: background 0.25s ease, border-color 0.25s ease, gap 0.25s ease;
+}
+.tp-card .tp-cta:hover {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  gap: 11px;
+}
+.tp-card .tp-cta svg {
+  transition: transform 0.25s ease;
+}
+.tp-card .tp-cta:hover svg {
+  transform: translateX(2px);
+}
